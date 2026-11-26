@@ -32,5 +32,9 @@ public class Bioskop29 {
         for (String[] barisPenonton : penonton) {
             System.out.println("Panjang baris: "+barisPenonton.length);
         }
+
+        for (int i = 0; i < penonton[2].length; i++) {
+            System.out.println(penonton[2][i]);
+        }
     }
 }
