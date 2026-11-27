@@ -6,17 +6,27 @@ public class BioskopWithScanner29 {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
-        int baris=0, kolom=0;
+        int baris=0, kolom=0, pilih=0;
         String nama="", pilihan="";
         String[][] penonton = new String[4][2];
-
-        while (true) {
-            System.out.print("Masukkan nama : ");
-            nama = sc.nextLine();
-            System.out.print("Masukkan baris : ");
-            baris = sc.nextInt();
-            System.out.print("Masukkan kolom : ");
-            kolom = sc.nextInt(); sc.nextLine();
+        String [] menu = {"Input data penonton", "Tampilkan daftar penonton", "Exit"};
+        do{
+            System.out.println();
+            for (int i = 0; i < menu.length; i++) {
+            System.out.println((i+1)+". "+menu[i]);
+        }
+        System.out.print("\nPilih nomor menu : ");
+        pilih = sc.nextInt(); sc.nextLine();
+        
+            switch (pilih) {
+                case 1:
+                    while (true) {
+                    System.out.print("Masukkan nama : ");
+                nama = sc.nextLine();
+                System.out.print("Masukkan baris : ");
+                baris = sc.nextInt(); 
+                System.out.print("Masukkan kolom : ");
+                kolom = sc.nextInt(); sc.nextLine();
 
             penonton[baris-1][kolom-1] = nama;
 
@@ -24,8 +34,23 @@ public class BioskopWithScanner29 {
             pilihan = sc.nextLine();
             if(pilihan.equalsIgnoreCase("n")){
                 break;
+                }
             }
-
-        }
+                break;
+                case 2:
+                    System.out.println("\n-- DAFTAR PENONTON --");
+                for (int i = 0; i < penonton.length; i++) { 
+                    System.out.print("Penonton pada baris ke-"+(i+1)+": :"+String.join(", ", penonton[i]));
+                
+                System.out.println();
+            }
+                    break;
+                case 3:
+                    break;
+                default:
+                    System.out.println("Menu tidak ada dipilihan");
+                    break;
+            }        
+        }while(pilih != 3);
     }
 }
