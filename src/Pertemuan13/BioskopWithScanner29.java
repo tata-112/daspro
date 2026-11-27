@@ -47,12 +47,25 @@ public class BioskopWithScanner29 {
             }
                 break;
                 case 2:
+                    String print="";
                     System.out.println("\n-- DAFTAR PENONTON --");
-                for (int i = 0; i < penonton.length; i++) { 
-                    System.out.print("Penonton pada baris ke-"+(i+1)+": :"+String.join(", ", penonton[i]));
-                
-                System.out.println();
+            for (int i = 0; i < penonton.length; i++) {
+                for (int j = 0; j < penonton[i].length; j++) {
+                    if (penonton[i][j] == null) {
+                        print ="***";
+                         System.out.print("Penonton pada baris ke-"+(i+1)+": "+print);
+                    }else{
+                         System.out.print("Penonton pada baris ke-"+(i+1)+": :"+penonton[i][j]);
+                    }
+                    System.out.println();
+                }
             }
+
+            //     for (int i = 0; i < penonton.length; i++) { 
+            //         System.out.print("Penonton pada baris ke-"+(i+1)+": :"+String.join(", ", penonton[i]));
+                    
+            //     System.out.println();
+            // }
                     break;
                 case 3:
                     break;
