@@ -19,5 +19,16 @@ public class SIAKAD29{
             }
             System.out.println("Rata-rata : "+totalPerSiswa/nilai[i].length);
         }
+        System.out.println("===========================================");
+        System.out.println("Rata-rata setiap mata kuliah: ");
+
+        for (int i = 0; i < nilai[0].length; i++) {
+            double totalPerMatkul=0;
+
+            for (int j = 0; j < nilai.length; j++) {
+                totalPerMatkul += nilai[j][i];
+            }
+            System.out.println("Mata kuliah "+(i+1)+": "+totalPerMatkul/nilai.length);
+        }
     }
 }
