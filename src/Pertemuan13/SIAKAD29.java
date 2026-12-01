@@ -6,8 +6,13 @@ public class SIAKAD29{
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
-        int [][] nilai =new int[4][3];
+        System.out.print("Jumlah Mahasiswa\t: ");
+        int jmlMhs = sc.nextInt();
+        System.out.print("Jumlah Mata Kuliah\t: ");
+        int jmlMatkul = sc.nextInt();
 
+        int [][] nilai = new int[jmlMhs][jmlMatkul];
+        
         for (int i = 0; i < nilai.length; i++) {
             System.out.println("Input nilai mahasiswa ke-"+(i+1));
 
