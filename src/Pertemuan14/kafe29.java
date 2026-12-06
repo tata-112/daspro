@@ -3,12 +3,17 @@ package Pertemuan14;
 public class kafe29 {
 
     public static void main(String[] args) {
-        menu();
-        menu();
-        menu();
+        menu("Andi", true);
+       
     }
 
-    public static void menu(){
+    public static void menu(String namaPelanggan, boolean isMember){
+        System.out.println("Selamat Datang "+namaPelanggan+"!");
+
+        if (isMember) {
+            System.out.println("Anda adalah member, dapatkan diskon 10% untuk setiap pembelian!");
+        }
+
         System.out.println("=== MENU RESTO KAFE ===");
         System.out.println("1. Kopi Hitam - Rp15,000");
         System.out.println("2. Cappucino - Rp20,000");
