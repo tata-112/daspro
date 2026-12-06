@@ -3,7 +3,7 @@ package Pertemuan14;
 public class kafe29 {
 
     public static void main(String[] args) {
-        menu("Budi", false);
+        menu();
        
     }
 
