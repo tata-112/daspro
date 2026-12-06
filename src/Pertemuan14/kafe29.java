@@ -1,16 +1,26 @@
 package Pertemuan14;
 
+import java.util.Scanner;
+
 public class kafe29 {
 
     public static void main(String[] args) {
-        menu("Andi", true, 17);
-       
+        Scanner sc = new Scanner(System.in);
+
+       System.out.print("Input nama : ");
+        String nama = sc.nextLine();
+       System.out.print("Apakah anda member (y/n): ");
+       String member = sc.nextLine();
+       System.out.print("Berapa lama anda berkunjung : ");
+       int jamKungjung = sc.nextInt(); sc.nextLine();
+
+       menu(nama, member, jamKungjung);
     }
 
-    public static void menu(String namaPelanggan, boolean isMember, int jamKunjung){
+    public static void menu(String namaPelanggan,String isMember, int jamKunjung){
         System.out.println("Selamat Datang "+namaPelanggan+"!");
 
-        if (isMember) {
+        if (isMember.equalsIgnoreCase("y") ) {
             System.out.println("Anda adalah member, dapatkan diskon 10% untuk setiap pembelian!");
         }
 
