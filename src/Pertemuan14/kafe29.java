@@ -6,21 +6,21 @@ public class kafe29 {
 
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
+        menu("Andi", true, 14);
+       
+        System.out.print("\nMasukkan nomor menu yang ingin Anda pesan : ");
+        int pilihanMenu = sc.nextInt(); sc.nextLine();
+        System.out.print("Masukkan jumlah item yang ingin dipesan : ");
+        int jmlItem = sc.nextInt();
 
-       System.out.print("Input nama : ");
-        String nama = sc.nextLine();
-       System.out.print("Apakah anda member (y/n): ");
-       String member = sc.nextLine();
-       System.out.print("Berapa lama anda berkunjung : ");
-       int jamKungjung = sc.nextInt(); sc.nextLine();
-
-       menu(nama, member, jamKungjung);
+        int totalBayar = hitungTotalHarga29(pilihanMenu, jmlItem);
+        System.out.println("Total harga untuk pesanan Anda: Rp"+totalBayar);
     }
 
-    public static void menu(String namaPelanggan,String isMember, int jamKunjung){
+    public static void menu(String namaPelanggan,boolean isMember, int jamKunjung){
         System.out.println("Selamat Datang "+namaPelanggan+"!");
 
-        if (isMember.equalsIgnoreCase("y") ) {
+        if (isMember) {
             System.out.println("Anda adalah member, dapatkan diskon 10% untuk setiap pembelian!");
         }
 
@@ -36,6 +36,13 @@ public class kafe29 {
         System.out.println("5. Roti Bakar - Rp10,000");
         System.out.println("6. Mie Goreng - Rp18,000");
         System.out.println("==========================");
-        System.out.println("Silahkan pilih menu yang Anda inginkan : ");
     }
+
+    public static int hitungTotalHarga29(int pilihanMenu, int banyakItem){
+        int[] hargaItem = {15000, 20000, 22000, 12000, 10000, 18000};
+
+        int hargaTotal = hargaItem[pilihanMenu-1] * banyakItem;
+        return hargaTotal;
+    }
+
 }
