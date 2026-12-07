@@ -13,8 +13,8 @@ public class kafe29 {
         System.out.print("Masukkan jumlah item yang ingin dipesan : ");
         int jmlItem = sc.nextInt();
 
-        int totalBayar = hitungTotalHarga29(pilihanMenu, jmlItem);
-        System.out.println("Total harga untuk pesanan Anda: Rp"+totalBayar);
+        // int totalBayar = hitungTotalHarga29(pilihanMenu, jmlItem);
+        System.out.println("Total harga untuk pesanan Anda: Rp"+hitungTotalHarga29(pilihanMenu, jmlItem));
     }
 
     public static void menu(String namaPelanggan,boolean isMember, int jamKunjung){
