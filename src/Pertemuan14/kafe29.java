@@ -42,7 +42,7 @@ public class kafe29 {
         int[] hargaItem = {15000, 20000, 22000, 12000, 10000, 18000};
 
         int hargaTotal = hargaItem[pilihanMenu-1] * banyakItem;
-        return hargaTotal;
+        // return hargaTotal;
     }
 
 }
