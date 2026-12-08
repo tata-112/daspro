@@ -57,4 +57,19 @@ public class kafe29 {
         return hargaTotal;
     }
 
+    public static double hitungDiskon(int total, String kodePromo, boolean isMember){
+        double diskon=0;
+
+        if (kodePromo.equals("DISKON50")) {
+            diskon = 0.5;
+        }else if(kodePromo.equals("DISKON30")){
+            diskon = 0.3;
+        }else{
+            System.out.println("Kode promo invalid");
+        }
+
+        
+        return diskon;
+    }
+
 }
