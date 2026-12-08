@@ -6,10 +6,13 @@ public class kafe29 {
 
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
+        boolean isMember=true;
         menu("Andi", true, 14);
        
         String tambah ="";
+        String kodePromo="";
         int totalBayar=0;
+        int totalHarga=0;
         do{
         System.out.print("\nMasukkan nomor menu yang ingin Anda pesan : ");
         int pilihanMenu = sc.nextInt(); sc.nextLine();
@@ -23,10 +26,17 @@ public class kafe29 {
         System.out.print("Apakah ingin menambah menu (y/n): ");
         tambah = sc.nextLine();
         
-        totalBayar += hitungTotalHarga29(pilihanMenu, jmlItem);
+        totalHarga += hitungTotalHarga29(pilihanMenu, jmlItem);
         }
         }while(tambah.equalsIgnoreCase("y"));
-        System.out.println("\nTotal harga untuk pesanan Anda: Rp"+totalBayar);
+        System.out.print("Masukkan kode promo:");
+        kodePromo = sc.nextLine();
+        double diskon = hitungDiskon(totalHarga, kodePromo, isMember);
+
+        System.out.println("\nTotal harga untuk pesanan Anda: Rp"+totalHarga);
+        System.out.println("Besar diskon yang didapatkan: "+diskon);
+        System.out.println("\nTotal harga untuk pesanan Anda: Rp"+(totalHarga-(totalHarga*(diskon))));
+
 }
 
     public static void menu(String namaPelanggan,boolean isMember, int jamKunjung){
@@ -69,7 +79,7 @@ public class kafe29 {
         }
 
         if (isMember == true) {
-            diskon = 0.1;
+            diskon += 0.1;
         }
         return diskon;
     }
