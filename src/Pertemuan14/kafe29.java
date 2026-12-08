@@ -13,12 +13,18 @@ public class kafe29 {
         do{
         System.out.print("\nMasukkan nomor menu yang ingin Anda pesan : ");
         int pilihanMenu = sc.nextInt(); sc.nextLine();
+
+        if (pilihanMenu<1 || pilihanMenu>6) {
+            System.out.println("Menu tidak tersedia, Silahkan ulangi input!");
+            continue;
+        }else{
         System.out.print("Masukkan jumlah item yang ingin dipesan : ");
         int jmlItem = sc.nextInt(); sc.nextLine();
         System.out.print("Apakah ingin menambah menu (y/n): ");
         tambah = sc.nextLine();
         
         totalBayar += hitungTotalHarga29(pilihanMenu, jmlItem);
+        }
         }while(tambah.equalsIgnoreCase("y"));
         System.out.println("\nTotal harga untuk pesanan Anda: Rp"+totalBayar);
 }
