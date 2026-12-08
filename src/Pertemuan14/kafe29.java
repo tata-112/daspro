@@ -68,7 +68,9 @@ public class kafe29 {
             System.out.println("Kode promo invalid");
         }
 
-        
+        if (isMember == true) {
+            diskon = 0.1;
+        }
         return diskon;
     }
 
