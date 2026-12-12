@@ -34,10 +34,15 @@ public class hitungBalok20 {
         int volume=tinggi*a*b;
         return volume;
     }
+    public static int hitungLuasPermukaanBalok(int p, int l, int t){
+        int luas = hitungLuas(p, l);
+        int lpBalok = luas*t;
+        return lpBalok;
+    }
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
 
-        int p, l, t, L, vol;
+        int p, l, t, L, vol, lpBalok;
         System.out.print("Masukkan panjang: ");
         p = input.nextInt();
         System.out.print("Masukkan lebar: ");
@@ -46,10 +51,11 @@ public class hitungBalok20 {
         t = input.nextInt();
 
         L = hitungLuas(p, l);
-        System.out.println("Luas persegi panjang adalah "+L);
-        vol = hitungVolume(p, l, t);
+        // System.out.println("Luas persegi panjang adalah "+L);
+        vol = hitungVolume(t, p, l);
         System.out.println("Volume balok adalah "+vol);
-
+        lpBalok = hitungLuasPermukaanBalok(p, l, t);
+        System.out.println("Luas Permukaan Balok adalah "+lpBalok);
         input.close();
     }
 }
