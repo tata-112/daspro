@@ -1,13 +1,22 @@
 package Pertemuan14;
 
+import java.util.Scanner;
+
 public class RekapLaundry29 {
     public static void main(String[] args) {
-        int [][] berat = new int[6][4];
-        String [] namaLayanan = {"Cuci Kering", "Cuci Setrika", "Setrika Saja", "Express"};
-        int [] hargaPerKg= {6000, 8000, 5000, 12000};
+        Scanner sc = new Scanner(System.in);
+        
+        System.out.print("Jumlah Hari\t: ");
+        int jmlHari = sc.nextInt();
+        System.out.print("Jumlah Layanan\t: ");
+        int jmlLayanan = sc.nextInt();
+    
+        int [][] berat = new int[jmlHari][jmlLayanan];
+        String [] namaLayanan = new String[jmlLayanan];
+        int [] hargaPerKg= new int[jmlLayanan];
 
-        berat = inputData(berat);
-        System.out.println("=== Rekap Penjualan Jasa Laundry ===");
+        berat = inputData(jmlHari,jmlLayanan,namaLayanan,hargaPerKg);
+        System.out.println("\n=== Rekap Penjualan Jasa Laundry ===");
         tampilData(berat, namaLayanan, hargaPerKg);
         System.out.println("\n-- Total berat cucian per layanan --");
         int total = totalPerlayanan(berat, namaLayanan);
@@ -17,8 +26,27 @@ public class RekapLaundry29 {
         int totalAkhir = totalAkhir(berat, hargaPerKg, namaLayanan);
 
     }
-    static int[][] inputData(int [][] berat){
-        int [][] beratPerHari = {{12, 20, 8, 3},{15, 18, 5, 6},{10, 22, 10, 2},{18, 15, 7, 5},{20, 30, 6, 8},{25, 35, 12 ,10}};
+    static int[][] inputData(int jmlHari, int jmlLayanan, String [] namaLayanan, int [] hargaPerKg){
+        Scanner sc = new Scanner(System.in);
+
+        int [][] beratPerHari = new int[jmlHari][jmlLayanan];
+
+        for (int i = 0; i < namaLayanan.length; i++) {
+            System.out.print("Masukkan nama layanan\t: ");
+            namaLayanan[i] = sc.nextLine();
+        }
+        for (int i = 0; i < hargaPerKg.length; i++) {
+            System.out.print("Harga pelayanan "+namaLayanan[i]+" per kilo\t: ");
+            hargaPerKg[i] = sc.nextInt(); 
+        }
+        for (int i = 0; i < beratPerHari.length; i++) {
+            System.out.println("\nHari ke "+(i+1));
+            for (int j = 0; j < beratPerHari[i].length; j++) {
+                System.out.print("Jumlah layanan "+namaLayanan[j]+"\t: ");
+                beratPerHari[i][j] = sc.nextInt(); sc.nextLine();
+            }
+        }
+
         return beratPerHari;
 }
     static void tampilData(int [][] beratPerHari, String [] namaLayanan, int [] hargaPerKg){
@@ -49,19 +77,19 @@ public class RekapLaundry29 {
         System.out.println("Total berat tertinggi adalah layanan "+layanan+" dengan berat "+tertinggi);
         return totalPerLayanan;
     }
-    static int hariTersibuk(int [][] beratPerHari){
+    static int hariTersibuk(int [][] berat){
         int total=0;
         int terbanyak=0;
         int index=0;
 
-        for (int i = 0; i < beratPerHari.length; i++) {
+        for (int i = 0; i < berat.length; i++) {
             total=0;
-            for (int j = 0; j < beratPerHari[i].length; j++) {
-                total += beratPerHari[i][j];
+            for (int j = 0; j < berat[i].length; j++) {
+                total += berat[i][j];
             }
             if (total > terbanyak) {
                 terbanyak = total;
-                index = i;
+                index = i+1;
             }
         }
         return index;
